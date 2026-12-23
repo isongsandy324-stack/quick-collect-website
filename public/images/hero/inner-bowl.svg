@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="970" height="970" viewBox="0 0 970 970" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Inner Bowl Occluder (Seamless)" cx="485" cy="485" r="485" fill="url(#paint0_linear_0_117)"/>
+<defs>
+<linearGradient id="paint0_linear_0_117" x1="485" y1="0" x2="485" y2="970" gradientUnits="userSpaceOnUse">
+<stop stop-color="#060302" stop-opacity="0.96"/>
+<stop offset="0.22" stop-color="#060302" stop-opacity="0.94"/>
+<stop offset="0.44" stop-color="#060302" stop-opacity="0.5"/>
+<stop offset="0.62" stop-color="#060302" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

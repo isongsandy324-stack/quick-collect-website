@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1255" height="488" viewBox="0 0 1255 488" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Lower &#194;&#183; Broad Atmospheric Mist" filter="url(#filter0_f_0_175)" style="mix-blend-mode:screen">
+<ellipse cx="627.5" cy="244" rx="563.5" ry="180" fill="url(#paint0_radial_0_175)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_175" x="0" y="0" width="1255" height="488" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="32" result="effect1_foregroundBlur_0_175"/>
+</filter>
+<radialGradient id="paint0_radial_0_175" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(627.5 244) scale(563.5 180)">
+<stop stop-color="#FC4E04" stop-opacity="0.44"/>
+<stop offset="0.42" stop-color="#B83200" stop-opacity="0.18"/>
+<stop offset="0.78" stop-color="#300C03" stop-opacity="0.06"/>
+<stop offset="1" stop-color="#300C03" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

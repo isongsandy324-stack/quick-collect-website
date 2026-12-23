@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="390" height="330" viewBox="0 0 390 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Sculpted Quick Collect Flow Blades" clip-path="url(#clip0_0_198)">
+<path id="Vector" d="M287 240C287 318.424 223.424 382 145 382C66.5756 382 3 318.424 3 240C3 161.576 66.5756 98 145 98C223.424 98 287 161.576 287 240Z" stroke-width="1.5" stroke="url(#paint0_linear_0_198)"/>
+<path id="Vector_2" d="M-18 118H74C92 118 109 126 121 140L194 226C204 238 204 256 194 268L138 334H32L106 247L-18 118Z" fill="url(#paint1_linear_0_198)" stroke-width="1.2" stroke="#FF8540" stroke-opacity="0.22"/>
+<path id="Vector_3" d="M68 46H170C192 46 212 56 226 73L324 192C337 208 337 231 324 247L254 334H134L224 224C228 219 228 211 224 206L68 46Z" fill="url(#paint2_linear_0_198)" stroke-width="1.6" stroke="url(#paint3_linear_0_198)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_198" x1="160" y1="160" x2="360" y2="320" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF9B54" stop-opacity="0.52"/>
+<stop offset="1" stop-color="#FC4E04" stop-opacity="0.04"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_198" x1="20" y1="60" x2="210" y2="330" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D93B04" stop-opacity="0.72"/>
+<stop offset="1" stop-color="#3B0D03" stop-opacity="0.88"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_198" x1="250" y1="24" x2="90" y2="330" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFA35C"/>
+<stop offset="0.44" stop-color="#FC4E04"/>
+<stop offset="1" stop-color="#7A1D03"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_198" x1="245" y1="20" x2="70" y2="270" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE6D4" stop-opacity="0.78"/>
+<stop offset="0.55" stop-color="#FC4E04" stop-opacity="0.28"/>
+<stop offset="1" stop-color="#FC4E04" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_0_198">
+<rect width="390" height="330" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,431 @@
+@import "tailwindcss";
+@import "../../tokens/tokens.css" layer(base);
+
+/* ==========================================================================
+   Quick Collect — Tailwind CSS v4 Theme Binding & Font Wiring
+   Source of Truth: DESIGN_SYSTEM.md, tokens/tokens.css & AGENTS.md
+   ========================================================================== */
+
+:root {
+  --qc-font-primary: var(--font-pp-telegraf), var(--font-diacritic-fallback),
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --qc-font-diacritic: var(--font-diacritic-fallback), var(--font-pp-telegraf),
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --qc-font-wordmark: var(--font-wordmark), "Josefin Sans", sans-serif;
+}
+
+@theme inline {
+  /* Fonts */
+  --font-sans: var(--qc-font-primary);
+  --font-diacritic: var(--qc-font-diacritic);
+  --font-wordmark: var(--qc-font-wordmark);
+
+  /* Brand & Semantic Colors */
+  --color-brand: var(--qc-color-action-primary-bg-default);
+  --color-brand-hover: var(--qc-color-action-primary-bg-hover);
+  --color-brand-active: var(--qc-color-action-primary-bg-active);
+  --color-brand-text: var(--qc-color-text-brand);
+  --color-brand-tint: var(--qc-color-bg-brand-tint);
+  --color-on-brand: var(--qc-color-text-on-brand);
+
+  /* Surfaces */
+  --color-canvas: var(--qc-color-bg-canvas);
+  --color-subtle: var(--qc-color-bg-subtle);
+  --color-muted: var(--qc-color-bg-muted);
+  --color-inverse: var(--qc-color-bg-inverse);
+  --color-surface-default: var(--qc-color-surface-default);
+  --color-surface-raised: var(--qc-color-surface-raised);
+  --color-surface-sunken: var(--qc-color-surface-sunken);
+  --color-surface-showcase: var(--qc-color-surface-showcase);
+  --color-surface-inverse: var(--qc-color-surface-inverse);
+  --color-surface-inverse-elevated: var(--qc-color-surface-inverse-elevated);
+  --color-surface-inverse-input: var(--qc-color-surface-inverse-input);
+  --color-surface-overlay: var(--qc-color-surface-overlay);
+
+  /* Ink / Text */
+  --color-ink: var(--qc-color-text-primary);
+  --color-ink-secondary: var(--qc-color-text-secondary);
+  --color-ink-tertiary: var(--qc-color-text-tertiary);
+  --color-ink-disabled: var(--qc-color-text-disabled);
+  --color-ink-inverse: var(--qc-color-text-inverse);
+  --color-ink-inverse-muted: var(--qc-color-text-inverse-muted);
+
+  /* Borders */
+  --color-border-subtle: var(--qc-color-border-subtle);
+  --color-border-default: var(--qc-color-border-default);
+  --color-border-strong: var(--qc-color-border-strong);
+  --color-border-focus: var(--qc-color-border-focus);
+  --color-border-inverse: var(--qc-color-border-inverse);
+  --color-border-brand: var(--qc-color-border-brand);
+  --color-border-flag-hairline: var(--qc-color-border-flag-hairline);
+
+  /* Status */
+  --color-success-fg: var(--qc-color-status-success-fg);
+  --color-success-bg: var(--qc-color-status-success-bg);
+  --color-success-border: var(--qc-color-status-success-border);
+  --color-warning-fg: var(--qc-color-status-warning-fg);
+  --color-warning-bg: var(--qc-color-status-warning-bg);
+  --color-warning-border: var(--qc-color-status-warning-border);
+  --color-error-fg: var(--qc-color-status-error-fg);
+  --color-error-bg: var(--qc-color-status-error-bg);
+  --color-error-border: var(--qc-color-status-error-border);
+  --color-info-fg: var(--qc-color-status-info-fg);
+  --color-info-bg: var(--qc-color-status-info-bg);
+  --color-info-border: var(--qc-color-status-info-border);
+
+  /* Elevation (Floating Overlays Only) */
+  --shadow-qc-xs: var(--qc-shadow-xs);
+  --shadow-qc-sm: var(--qc-shadow-sm);
+  --shadow-qc-md: var(--qc-shadow-md);
+  --shadow-qc-lg: var(--qc-shadow-lg);
+  --shadow-qc-xl: var(--qc-shadow-xl);
+}
+
+@layer base {
+  html {
+    font-family: var(--qc-font-primary);
+    background-color: var(--qc-color-bg-canvas);
+    color: var(--qc-color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Diacritic-rich African languages (Yorùbá & Igbo tonal/under-dot glyphs) */
+  html[data-qc-locale="yo"],
+  html[data-qc-locale="yo"] body,
+  html[data-qc-locale="ig"],
+  html[data-qc-locale="ig"] body {
+    font-family: var(--qc-font-diacritic);
+  }
+
+  /* Hide Intercom launcher cleanly whenever the full-screen Mobile Nav Drawer is open */
+  body[data-qc-mobile-menu="open"] #intercom-container,
+  body[data-qc-mobile-menu="open"] .intercom-lightweight-app,
+  body[data-qc-mobile-menu="open"] iframe[name^="intercom-launcher"],
+  body[data-qc-mobile-menu="open"] .intercom-launcher {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+  }
+
+  body {
+    font-family: var(--qc-font-primary);
+    background-color: var(--qc-color-bg-canvas);
+    color: var(--qc-color-text-primary);
+    overflow-x: clip;
+  }
+}
+
+/* ==========================================================================
+   Canonical Quick Collect Type Scale Utilities
+   ========================================================================== */
+
+.qc-display-xl {
+  font-size: var(--qc-text-display-xl-size);
+  line-height: var(--qc-text-display-xl-lh);
+  letter-spacing: var(--qc-text-display-xl-ls);
+  font-weight: 800;
+}
+
+.qc-display-lg {
+  font-size: var(--qc-text-display-lg-size);
+  line-height: var(--qc-text-display-lg-lh);
+  letter-spacing: var(--qc-text-display-lg-ls);
+  font-weight: 800;
+}
+
+.qc-h1 {
+  font-size: var(--qc-text-heading-h1-size);
+  line-height: var(--qc-text-heading-h1-lh);
+  letter-spacing: var(--qc-text-heading-h1-ls);
+  font-weight: 800;
+}
+
+.qc-h2 {
+  font-size: var(--qc-text-heading-h2-size);
+  line-height: var(--qc-text-heading-h2-lh);
+  letter-spacing: var(--qc-text-heading-h2-ls);
+  font-weight: 800;
+}
+
+.qc-h3 {
+  font-size: var(--qc-text-heading-h3-size);
+  line-height: var(--qc-text-heading-h3-lh);
+  letter-spacing: var(--qc-text-heading-h3-ls);
+  font-weight: 800;
+}
+
+.qc-h4 {
+  font-size: var(--qc-text-heading-h4-size);
+  line-height: var(--qc-text-heading-h4-lh);
+  letter-spacing: var(--qc-text-heading-h4-ls);
+  font-weight: 800;
+}
+
+.qc-body-lg {
+  font-size: var(--qc-text-body-lg-size);
+  line-height: var(--qc-text-body-lg-lh);
+  font-weight: 400;
+}
+
+.qc-body-md {
+  font-size: var(--qc-text-body-md-size);
+  line-height: var(--qc-text-body-md-lh);
+  font-weight: 400;
+}
+
+.qc-body-sm {
+  font-size: var(--qc-text-body-sm-size);
+  line-height: var(--qc-text-body-sm-lh);
+  font-weight: 400;
+}
+
+.qc-numeric {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Unified 1220px Site-Wide Architectural Rail (1:1 flush with Floating Navbar) */
+.qc-container {
+  width: 100%;
+  max-width: calc(1220px + 2.5rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .qc-container {
+    max-width: calc(1220px + 4rem);
+    padding-inline: 2rem;
+  }
+}
+
+/* Native <dialog> Reset for Motion Modals */
+dialog.qc-dialog {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+dialog.qc-dialog::backdrop {
+  background: transparent;
+}
+
+/* Clean Scrollbar Hiding for Kinetic Wheel */
+.qc-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.qc-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Press Marquee Infinite Loop */
+@keyframes qc-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes qc-marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.qc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: qc-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.qc-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: qc-marquee-reverse 36s linear infinite;
+  will-change: transform;
+}
+
+.qc-marquee-viewport:hover .qc-marquee-track,
+.qc-marquee-viewport:hover .qc-marquee-track-reverse {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qc-marquee-track,
+  .qc-marquee-track-reverse {
+    animation: none !important;
+  }
+}
+
+.qc-search-input:focus,
+.qc-search-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Pinned LemFi-style deck inner layer scroller (zero ugly double scrollbars) */
+.qc-deck-scroller {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.qc-deck-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Unified Desktop · Tablet · Mobile Pinned LemFi-Style Chapter Deck (GPU-composited CSS transforms — zero reload/hydration flash) */
+@media (prefers-reduced-motion: no-preference) {
+  /* Lock deck viewport from 0ms SSR paint so non-hero layers (including Footer) can never flash */
+  [data-chapter-deck][data-deck-multi="true"] {
+    position: relative;
+    height: 100svh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  [data-chapter-deck][data-deck-multi="true"] > .qc-chapter-layer {
+    position: absolute;
+    inset: 0;
+    height: 100svh;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    will-change: transform, opacity;
+  }
+
+  /* Before JS hydration: keep Hero at y=0 and all subsequent chapters off-screen below fold */
+  [data-chapter-deck][data-deck-multi="true"][data-deck-ready="false"]
+    > .qc-chapter-layer[data-chapter-index="0"] {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+
+  [data-chapter-deck][data-deck-multi="true"][data-deck-ready="false"]
+    > .qc-chapter-layer:not([data-chapter-index="0"]) {
+    transform: translate3d(0, 100%, 0) scale(1);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Active / Past / Future GPU transforms once pinned deck is hydrated */
+  [data-chapter-deck="pinned"] > .qc-chapter-layer[data-chapter-state="active"] {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  [data-chapter-deck="pinned"] > .qc-chapter-layer[data-chapter-state="past"] {
+    transform: translate3d(0, -22%, 0) scale(0.96);
+    opacity: 0.42;
+    visibility: visible;
+  }
+
+  [data-chapter-deck="pinned"] > .qc-chapter-layer[data-chapter-state="future"] {
+    transform: translate3d(0, 100%, 0) scale(1);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Enable 620ms LemFi slide-over transitions strictly after the first user scroll/swipe navigation */
+  [data-chapter-deck="pinned"][data-deck-animated="true"] > .qc-chapter-layer {
+    transition:
+      transform 620ms cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 620ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+
+/* GPU-accelerated rotating orbital glow stroke (Customer Stories active chapter) */
+@keyframes qc-conic-orbit {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.qc-orbital-beam {
+  animation: qc-conic-orbit 4.2s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qc-orbital-beam {
+    animation: none !important;
+  }
+}
+
+/* Accounts Section 2 · 360° Clockwise Brand Orbit + Synchronized Counter-Rotation */
+@keyframes qc-orbit-cw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes qc-orbit-ccw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+.qc-brand-orbit-spin {
+  animation: qc-orbit-cw 24s linear infinite;
+  will-change: transform;
+}
+
+.qc-brand-orbit-counter {
+  animation: qc-orbit-ccw 24s linear infinite;
+  will-change: transform;
+}
+
+.qc-brand-orbit-stage:hover .qc-brand-orbit-spin,
+.qc-brand-orbit-stage:hover .qc-brand-orbit-counter {
+  animation-play-state: paused !important;
+}
+
+/* Subtle skeleton shimmer on private virtual account numbers */
+@keyframes qc-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.qc-skeleton-bar {
+  background: linear-gradient(90deg, #e0e3e9 25%, #edf0f5 50%, #e0e3e9 75%);
+  background-size: 200% 100%;
+  animation: qc-shimmer 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qc-brand-orbit-spin,
+  .qc-brand-orbit-counter,
+  .qc-skeleton-bar {
+    animation: none !important;
+  }
+}

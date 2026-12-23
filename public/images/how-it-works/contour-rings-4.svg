@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="506" height="418" viewBox="0 0 506 418" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Subtle Contour Rings" clip-path="url(#clip0_0_159)">
+<path id="Vector" d="M606 392.667C606 490.605 543.32 570 466 570C388.68 570 326 490.605 326 392.667C326 294.728 388.68 215.333 466 215.333C543.32 215.333 606 294.728 606 392.667Z" stroke="white" stroke-opacity="0.035"/>
+<path id="Vector_2" d="M686 392.667C686 546.57 587.503 671.333 466 671.333C344.497 671.333 246 546.57 246 392.667C246 238.763 344.497 114 466 114C587.503 114 686 238.763 686 392.667Z" stroke="white" stroke-opacity="0.03"/>
+<path id="Vector_3" d="M766 392.667C766 602.535 631.685 772.667 466 772.667C300.315 772.667 166 602.535 166 392.667C166 182.798 300.315 12.6667 466 12.6667C631.685 12.6667 766 182.798 766 392.667Z" stroke="white" stroke-opacity="0.025"/>
+</g>
+<defs>
+<clipPath id="clip0_0_159">
+<rect width="506" height="418" fill="white"/>
+</clipPath>
+</defs>
+</svg>

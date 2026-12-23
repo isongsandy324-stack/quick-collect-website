@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="276" height="100" viewBox="0 0 276 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Halo &#194;&#183; White-Peach Crest" filter="url(#filter0_f_0_120)" style="mix-blend-mode:screen">
+<ellipse cx="138" cy="50" rx="120" ry="32" fill="url(#paint0_radial_0_120)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_120" x="0" y="0" width="276" height="100" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="9" result="effect1_foregroundBlur_0_120"/>
+</filter>
+<radialGradient id="paint0_radial_0_120" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(138 50) scale(120 32)">
+<stop stop-color="#FFF4ED" stop-opacity="0.92"/>
+<stop offset="0.45" stop-color="#FD9F6B" stop-opacity="0.48"/>
+<stop offset="1" stop-color="#FC4E04" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

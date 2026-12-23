@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1240" height="680" viewBox="0 0 1240 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="01 &#194;&#183; Ambient Sky Warmth" style="mix-blend-mode:screen">
+<ellipse cx="620" cy="340" rx="620" ry="340" fill="url(#paint0_radial_0_110)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_110" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(620 340) scale(620 340)">
+<stop stop-color="#772306" stop-opacity="0.34"/>
+<stop offset="0.5" stop-color="#300C03" stop-opacity="0.2"/>
+<stop offset="1" stop-color="#300C03" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

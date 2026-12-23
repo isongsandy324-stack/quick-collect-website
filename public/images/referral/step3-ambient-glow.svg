@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="740" height="560" viewBox="0 0 740 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Center Ember Ambient Glow" cx="370" cy="280" rx="370" ry="280" fill="url(#paint0_radial_0_8)"/>
+<defs>
+<radialGradient id="paint0_radial_0_8" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(370 280) scale(370 280)">
+<stop stop-color="#F54E07" stop-opacity="0.22"/>
+<stop offset="0.55" stop-color="#7C3AED" stop-opacity="0.08"/>
+<stop offset="1" stop-color="#0E1016" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
