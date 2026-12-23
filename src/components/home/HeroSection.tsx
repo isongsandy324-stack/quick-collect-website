@@ -249,11 +249,13 @@ export function HeroSection() {
               style={{ y: horizonY }}
               className="absolute inset-0 will-change-transform"
             >
-              {/* 01 Ambient Sky Warmth */}
-              <img
-                src="/images/hero/ambient-sky.svg"
-                alt=""
-                className="absolute -top-[140px] left-1/2 h-[680px] w-[1240px] max-w-none -translate-x-1/2 mix-blend-screen"
+              {/* 01 Ambient Sky Warmth (pure CSS radial gradient — 0ms paint, iOS Safari safe) */}
+              <div
+                className="absolute -top-[140px] left-1/2 h-[680px] w-[1240px] -translate-x-1/2 rounded-full"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(119, 35, 6, 0.34) 0%, rgba(48, 12, 3, 0.2) 50%, rgba(48, 12, 3, 0) 100%)",
+                }}
               />
 
               {/* 02 Subtle Vertical Light Rays */}
@@ -268,7 +270,7 @@ export function HeroSection() {
                   <div
                     key={ray.left}
                     className={cn(
-                      "absolute top-0 h-full mix-blend-screen",
+                      "absolute top-0 h-full",
                       ray.blur && "blur-[8px]",
                     )}
                     style={{
@@ -281,70 +283,160 @@ export function HeroSection() {
                 ))}
               </div>
 
-              {/* 03 Upper Horizon Halo & Inner Occluder */}
-              <img
-                src="/images/hero/halo-wide.svg"
-                alt=""
-                className="absolute top-[19px] left-1/2 h-[290px] w-[680px] max-w-none -translate-x-1/2 mix-blend-screen"
+              {/* 03 Upper Horizon Halo & Inner Occluder (pure CSS radial gradients — immune to iOS SVG filter eviction) */}
+              <div
+                className="absolute top-[19px] left-1/2 h-[290px] w-[680px] -translate-x-1/2 rounded-full blur-[24px]"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(252, 78, 4, 0.52) 0%, rgba(184, 50, 0, 0.24) 45%, rgba(184, 50, 0, 0) 100%)",
+                }}
               />
-              <img
-                src="/images/hero/halo-mid.svg"
-                alt=""
-                className="absolute top-[100px] left-1/2 h-[144px] w-[440px] max-w-none -translate-x-1/2 mix-blend-screen"
+              <div
+                className="absolute top-[100px] left-1/2 h-[144px] w-[440px] -translate-x-1/2 rounded-full blur-[14px]"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(252, 110, 45, 0.74) 0%, rgba(252, 78, 4, 0.32) 50%, rgba(252, 78, 4, 0) 100%)",
+                }}
               />
-              <img
-                src="/images/hero/halo-peach.svg"
-                alt=""
-                className="absolute top-[144px] left-1/2 h-[64px] w-[240px] max-w-none -translate-x-1/2 mix-blend-screen"
+              <div
+                className="absolute top-[144px] left-1/2 h-[64px] w-[240px] -translate-x-1/2 rounded-full blur-[9px]"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 244, 237, 0.92) 0%, rgba(253, 159, 107, 0.5) 45%, rgba(252, 78, 4, 0) 100%)",
+                }}
               />
-              <img
-                src="/images/hero/inner-bowl.svg"
-                alt=""
-                className="absolute top-[179px] left-1/2 size-[970px] max-w-none -translate-x-1/2"
+              <div
+                className="absolute top-[179px] left-1/2 size-[970px] -translate-x-1/2 rounded-full"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(180deg, rgba(6, 3, 2, 0.96) 0%, rgba(6, 3, 2, 0.94) 22%, rgba(6, 3, 2, 0.5) 44%, rgba(6, 3, 2, 0) 62%)",
+                }}
               />
-              <img
-                src="/images/hero/inner-rim.svg"
-                alt=""
-                className="absolute top-[148px] left-1/2 h-[96px] w-[380px] max-w-none -translate-x-1/2 mix-blend-screen"
+              <div
+                className="absolute top-[148px] left-1/2 h-[96px] w-[380px] -translate-x-1/2 rounded-full blur-[10px]"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(252, 78, 4, 0.18) 0%, rgba(184, 50, 0, 0.06) 55%, rgba(184, 50, 0, 0) 100%)",
+                }}
               />
 
-              {/* 04 Horizon Arc Rim */}
-              <img
-                src="/images/hero/arc-outer.svg"
-                alt=""
-                fetchPriority="high"
-                className="absolute top-[160px] left-1/2 w-[780px] max-w-none -translate-x-1/2 mix-blend-screen"
-              />
-              <img
-                src="/images/hero/arc-mid.svg"
-                alt=""
-                className="absolute top-[170px] left-1/2 w-[750px] max-w-none -translate-x-1/2 mix-blend-screen"
-              />
-              <img
-                src="/images/hero/arc-core.svg"
-                alt=""
-                className="absolute top-[176px] left-1/2 w-[715px] max-w-none -translate-x-1/2 mix-blend-screen"
-              />
-              <img
-                src="/images/hero/arc-flare.svg"
-                alt=""
-                className="absolute top-[162px] left-1/2 h-[32px] w-[240px] max-w-none -translate-x-1/2 mix-blend-screen"
+              {/* 04 Horizon Arc Rim (inline SVG strokes + CSS blur — never drops on iOS Safari reload) */}
+              <svg
+                viewBox="0 0 811.951 232.791"
+                fill="none"
+                preserveAspectRatio="none"
+                className="absolute top-[160px] left-1/2 h-[224px] w-[780px] max-w-none -translate-x-1/2 overflow-visible blur-[7px]"
+              >
+                <defs>
+                  <linearGradient
+                    id="qc-hero-arc-outer"
+                    x1="23.0004"
+                    y1="116.395"
+                    x2="788.95"
+                    y2="116.395"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stopColor="#FC4E04" stopOpacity="0" />
+                    <stop offset="0.18" stopColor="#FC4E04" stopOpacity="0.45" />
+                    <stop offset="0.5" stopColor="#FC6E2D" stopOpacity="0.88" />
+                    <stop offset="0.82" stopColor="#FC4E04" stopOpacity="0.45" />
+                    <stop offset="1" stopColor="#FC4E04" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M23.0004 209.791C68.4548 151.611 126.567 104.552 192.926 72.1867C259.284 39.8213 332.145 23 405.975 23C479.806 23 552.667 39.8213 619.025 72.1867C685.384 104.552 743.496 151.611 788.95 209.791"
+                  stroke="url(#qc-hero-arc-outer)"
+                  strokeWidth="18"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              <svg
+                viewBox="0 0 758.6 187.608"
+                fill="none"
+                preserveAspectRatio="none"
+                className="absolute top-[170px] left-1/2 h-[185px] w-[750px] max-w-none -translate-x-1/2 overflow-visible blur-[2px]"
+              >
+                <defs>
+                  <linearGradient
+                    id="qc-hero-arc-mid"
+                    x1="7.00007"
+                    y1="93.804"
+                    x2="751.6"
+                    y2="93.804"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stopColor="#FC4E04" stopOpacity="0" />
+                    <stop offset="0.2" stopColor="#FC6E2D" stopOpacity="0.74" />
+                    <stop offset="0.42" stopColor="#FD9F6B" stopOpacity="0.96" />
+                    <stop offset="0.5" stopColor="#FFF4ED" />
+                    <stop offset="0.58" stopColor="#FD9F6B" stopOpacity="0.96" />
+                    <stop offset="0.8" stopColor="#FC6E2D" stopOpacity="0.74" />
+                    <stop offset="1" stopColor="#FC4E04" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M7.00007 180.608C52.6171 126.243 109.587 82.5279 173.906 52.5352C238.225 22.5425 308.332 7 379.3 7C450.268 7 520.375 22.5425 584.694 52.5352C649.013 82.5279 705.983 126.243 751.6 180.608"
+                  stroke="url(#qc-hero-arc-mid)"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              <svg
+                viewBox="0 0 714.08 157.751"
+                fill="none"
+                preserveAspectRatio="none"
+                className="absolute top-[176px] left-1/2 h-[158px] w-[715px] max-w-none -translate-x-1/2 overflow-visible"
+              >
+                <defs>
+                  <linearGradient
+                    id="qc-hero-arc-core"
+                    x1="1.6"
+                    y1="78.8755"
+                    x2="712.48"
+                    y2="78.8755"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stopColor="#FC6E2D" stopOpacity="0" />
+                    <stop offset="0.22" stopColor="#FD9F6B" stopOpacity="0.8" />
+                    <stop offset="0.44" stopColor="#FFF4ED" />
+                    <stop offset="0.5" stopColor="#FFFFFF" />
+                    <stop offset="0.56" stopColor="#FFF4ED" />
+                    <stop offset="0.78" stopColor="#FD9F6B" stopOpacity="0.8" />
+                    <stop offset="1" stopColor="#FC6E2D" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M1.6 156.151C47.0747 107.385 102.098 68.4978 163.247 41.9094C224.395 15.321 290.361 1.6 357.04 1.6C423.719 1.6 489.685 15.321 550.833 41.9094C611.982 68.4978 667.005 107.385 712.48 156.151"
+                  stroke="url(#qc-hero-arc-core)"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              <div
+                className="absolute top-[162px] left-1/2 h-[32px] w-[240px] -translate-x-1/2 rounded-full blur-[7px]"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 244, 237, 0.68) 35%, rgba(252, 110, 45, 0.28) 70%, rgba(252, 78, 4, 0) 100%)",
+                }}
               />
 
               {/* 05 Lower Frame Atmospheric Glow */}
-              <img
-                src="/images/hero/lower-mist.svg"
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="absolute top-[560px] left-1/2 h-[360px] w-[1127px] max-w-none -translate-x-1/2 mix-blend-screen lg:top-[608px]"
+              <div
+                className="absolute top-[560px] left-1/2 h-[360px] w-[1127px] -translate-x-1/2 rounded-full blur-[32px] lg:top-[608px]"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(252, 78, 4, 0.44) 0%, rgba(184, 50, 0, 0.18) 42%, rgba(48, 12, 3, 0.06) 78%, rgba(48, 12, 3, 0) 100%)",
+                }}
               />
-              <img
-                src="/images/hero/lower-bloom.svg"
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="absolute top-[660px] left-1/2 h-[190px] w-[706px] max-w-none -translate-x-1/2 mix-blend-screen lg:top-[709px]"
+              <div
+                className="absolute top-[660px] left-1/2 h-[190px] w-[706px] -translate-x-1/2 rounded-full blur-[22px] lg:top-[709px]"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(252, 110, 45, 0.52) 0%, rgba(252, 78, 4, 0.22) 50%, rgba(252, 78, 4, 0) 100%)",
+                }}
               />
             </motion.div>
 
@@ -470,12 +562,14 @@ export function HeroSection() {
                 className="pointer-events-none absolute inset-0 opacity-[0.045] mix-blend-overlay select-none"
               />
 
-              {/* Top Inner Glass Reflection */}
-              <img
-                src="/images/hero/top-inner-reflection.svg"
-                alt=""
+              {/* Top Inner Glass Reflection (pure CSS radial gradient) */}
+              <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-[42px] left-1/2 h-[86px] w-[666px] max-w-none -translate-x-1/2 mix-blend-screen select-none"
+                className="pointer-events-none absolute -top-[42px] left-1/2 h-[86px] w-[666px] -translate-x-1/2 rounded-full blur-[9px] select-none"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(252, 78, 4, 0.14) 0%, rgba(184, 50, 0, 0.04) 55%, rgba(184, 50, 0, 0) 100%)",
+                }}
               />
 
               {/* Subtle Vertical Obsidian Sheen Bars (Desktop only) */}

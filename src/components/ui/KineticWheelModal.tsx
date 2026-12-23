@@ -234,6 +234,7 @@ export function KineticWheelModal({
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const restoreFocusOnCloseRef = useRef(false);
   const searchIconRef = useRef<AnimatedIconHandle | null>(null);
   const closeIconRef = useRef<AnimatedIconHandle | null>(null);
 
@@ -298,10 +299,21 @@ export function KineticWheelModal({
     if (!dialog) return;
 
     if (open) {
-      previousFocusRef.current =
+      const activeEl =
         document.activeElement instanceof HTMLElement
           ? document.activeElement
           : null;
+      previousFocusRef.current = activeEl;
+      let openedViaKeyboard = false;
+      try {
+        openedViaKeyboard = Boolean(activeEl?.matches(":focus-visible"));
+      } catch {
+        openedViaKeyboard = false;
+      }
+      restoreFocusOnCloseRef.current = openedViaKeyboard;
+      if (!openedViaKeyboard) {
+        activeEl?.blur();
+      }
 
       if (!dialog.open) {
         dialog.showModal();
@@ -336,8 +348,11 @@ export function KineticWheelModal({
     if (dialog?.open) {
       dialog.close();
     }
-    previousFocusRef.current?.focus({ preventScroll: true });
+    if (restoreFocusOnCloseRef.current) {
+      previousFocusRef.current?.focus({ preventScroll: true });
+    }
     previousFocusRef.current = null;
+    restoreFocusOnCloseRef.current = false;
   }, []);
 
   // Intercept native Escape cancel event so exit animation completes cleanly
@@ -351,6 +366,7 @@ export function KineticWheelModal({
         setSearchQuery("");
         return;
       }
+      restoreFocusOnCloseRef.current = true;
       onClose();
     };
 

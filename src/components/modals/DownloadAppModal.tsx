@@ -26,6 +26,7 @@ export function DownloadAppModal() {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const restoreFocusOnCloseRef = useRef(false);
   const closeIconRef = useRef<AnimatedIconHandle | null>(null);
 
   const [isVisible, setIsVisible] = useState(false);
@@ -35,10 +36,21 @@ export function DownloadAppModal() {
     if (!dialog) return;
 
     if (isDownloadOpen) {
-      previousFocusRef.current =
+      const activeEl =
         document.activeElement instanceof HTMLElement
           ? document.activeElement
           : null;
+      previousFocusRef.current = activeEl;
+      let openedViaKeyboard = false;
+      try {
+        openedViaKeyboard = Boolean(activeEl?.matches(":focus-visible"));
+      } catch {
+        openedViaKeyboard = false;
+      }
+      restoreFocusOnCloseRef.current = openedViaKeyboard;
+      if (!openedViaKeyboard) {
+        activeEl?.blur();
+      }
 
       if (!dialog.open) {
         dialog.showModal();
@@ -66,8 +78,11 @@ export function DownloadAppModal() {
     if (dialog?.open) {
       dialog.close();
     }
-    previousFocusRef.current?.focus({ preventScroll: true });
+    if (restoreFocusOnCloseRef.current) {
+      previousFocusRef.current?.focus({ preventScroll: true });
+    }
     previousFocusRef.current = null;
+    restoreFocusOnCloseRef.current = false;
   }, []);
 
   useEffect(() => {
@@ -76,6 +91,7 @@ export function DownloadAppModal() {
 
     const handleCancel = (event: Event) => {
       event.preventDefault();
+      restoreFocusOnCloseRef.current = true;
       closeDownloadModal();
     };
 
