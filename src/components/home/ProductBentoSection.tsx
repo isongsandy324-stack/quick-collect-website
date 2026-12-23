@@ -35,7 +35,7 @@ const GLOBE_PINS: Array<{
     currency: "GBP",
     rail: "GBP · Faster Payments",
     flag: "/flags/gb.svg",
-    positionClass: "left-[24%] top-[16%]",
+    positionClass: "left-[28%] top-[16%] -translate-x-1/2",
     bobDelay: 0,
   },
   {
@@ -43,7 +43,7 @@ const GLOBE_PINS: Array<{
     currency: "CAD",
     rail: "CAD · Interac e-Transfer",
     flag: "/flags/ca.svg",
-    positionClass: "left-[66%] top-[18%]",
+    positionClass: "left-[72%] top-[18%] -translate-x-1/2",
     bobDelay: 0.45,
   },
   {
@@ -51,7 +51,7 @@ const GLOBE_PINS: Array<{
     currency: "EUR",
     rail: "EUR · SEPA Instant",
     flag: "/flags/eu.svg",
-    positionClass: "left-[45%] top-[44%]",
+    positionClass: "left-1/2 top-[44%] -translate-x-1/2",
     bobDelay: 0.9,
   },
   {
@@ -59,7 +59,7 @@ const GLOBE_PINS: Array<{
     currency: "USD",
     rail: "USD · ACH & Wire",
     flag: "/flags/us.svg",
-    positionClass: "left-[14%] top-[62%]",
+    positionClass: "left-[19%] top-[62%] -translate-x-1/2",
     bobDelay: 1.35,
   },
   {
@@ -67,7 +67,7 @@ const GLOBE_PINS: Array<{
     currency: "NGN",
     rail: "NGN · Local bank",
     flag: "/flags/ng.svg",
-    positionClass: "left-[72%] top-[60%]",
+    positionClass: "left-[81%] top-[60%] -translate-x-1/2",
     bobDelay: 1.8,
   },
 ];
@@ -391,12 +391,12 @@ export function ProductBentoSection() {
 
               {/* Dotted 3D Globe + 5 Interactive Unclipped Floating Map Pins */}
               <div className="relative h-[285px] w-full sm:h-[300px]">
-                {/* Clipped Globe Backdrop */}
+                {/* Clipped Globe Backdrop (true left-1/2 centering even when wider than mobile card) */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 overflow-hidden"
                 >
-                  <div className="relative mx-auto h-[480px] w-[480px] sm:w-[540px]">
+                  <div className="absolute top-0 left-1/2 h-[420px] w-[420px] -translate-x-1/2 sm:h-[540px] sm:w-[540px]">
                     <Image
                       src="/images/bento/bento-globe.png"
                       alt=""
