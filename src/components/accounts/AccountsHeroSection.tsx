@@ -207,7 +207,7 @@ export function AccountsHeroSection() {
           </motion.div>
 
           {/* Right · Raised Hand Holding Quick Collect Wallets iPhone (Figma 576:1560) */}
-          <div className="relative flex items-end justify-center self-end lg:h-full lg:justify-end">
+          <div className="relative -mt-6 flex w-full items-end justify-center self-center sm:-mt-4 lg:mt-0 lg:h-full lg:w-auto lg:justify-end lg:self-end">
             <motion.div
               initial={
                 prefersReducedMotion
@@ -219,7 +219,7 @@ export function AccountsHeroSection() {
               style={
                 prefersReducedMotion ? undefined : { x: handX, y: handY }
               }
-              className="relative aspect-[3/4] w-[340px] mix-blend-multiply will-change-transform sm:w-[440px] lg:h-[min(860px,calc(100svh-36px))] lg:w-auto"
+              className="relative aspect-[3/4] w-[430px] shrink-0 mix-blend-multiply will-change-transform sm:w-[500px] lg:h-[min(860px,calc(100svh-36px))] lg:w-auto"
             >
               <Image
                 src="/images/accounts/accounts-hero-hand-wallets.jpg"
