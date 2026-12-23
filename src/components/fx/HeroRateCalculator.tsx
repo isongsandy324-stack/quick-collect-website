@@ -264,7 +264,10 @@ export function HeroRateCalculator({
     <>
       <div
         className={cn(
-          "relative flex w-full flex-col rounded-[20px] border border-white/10 bg-[#15171F] p-5 sm:p-6",
+          "relative flex w-full flex-col",
+          variant === "hero"
+            ? "rounded-none border-0 bg-transparent p-0 sm:rounded-[20px] sm:border sm:border-white/10 sm:bg-[#15171F] sm:p-6"
+            : "rounded-[20px] border border-white/10 bg-[#15171F] p-5 sm:p-6",
           className,
         )}
       >
@@ -308,8 +311,8 @@ export function HeroRateCalculator({
           {/* You sending */}
           <div
             className={cn(
-              "relative flex min-h-[96px] items-center justify-between gap-2 rounded-[10px] border bg-[#0D0F15] px-3.5 py-3 transition-colors sm:min-h-[100px] sm:gap-3 sm:px-[17px] sm:py-[14px]",
-              activeField === "send" ? "border-[#FC4E04]" : "border-white/8",
+              "relative flex min-h-[96px] items-center justify-between gap-2.5 rounded-[12px] border bg-[#0A0C12] px-4 py-3.5 transition-colors sm:min-h-[100px] sm:gap-3 sm:rounded-[10px] sm:bg-[#0D0F15] sm:px-[17px] sm:py-[14px]",
+              activeField === "send" ? "border-[#FC4E04]" : "border-white/10 sm:border-white/8",
             )}
           >
             <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -320,7 +323,7 @@ export function HeroRateCalculator({
                 {t("calc.youSending")}
               </label>
               <div className="flex min-w-0 items-baseline gap-1 sm:gap-[6px]">
-                <span className="qc-numeric shrink-0 text-[16px] leading-[24px] font-semibold text-[#A3A3A3] sm:text-[22px] sm:leading-[28px]">
+                <span className="qc-numeric shrink-0 text-[20px] leading-[28px] font-semibold text-[#A3A3A3] sm:text-[22px] sm:leading-[28px]">
                   {fromConfig.symbol}
                 </span>
                 <input
@@ -340,7 +343,7 @@ export function HeroRateCalculator({
                     setSendInput(formatMoneyInput(parseNumericInput(sendInput)));
                   }}
                   onChange={(e) => recalculateFromSend(e.target.value)}
-                  className="qc-numeric w-full min-w-0 bg-transparent text-[22px] leading-[30px] font-extrabold tracking-[-0.5px] text-white outline-none placeholder:text-white/30 focus-visible:shadow-none sm:text-[34px] sm:leading-[42px] sm:tracking-[-0.7px]"
+                  className="qc-numeric w-full min-w-0 bg-transparent text-[28px] leading-[34px] font-extrabold tracking-[-0.6px] text-white outline-none placeholder:text-white/30 focus-visible:shadow-none sm:text-[34px] sm:leading-[42px] sm:tracking-[-0.7px]"
                   placeholder="0.00"
                 />
               </div>
@@ -383,8 +386,8 @@ export function HeroRateCalculator({
           {/* Receiver gets */}
           <div
             className={cn(
-              "relative flex min-h-[96px] items-center justify-between gap-2 rounded-[10px] border bg-[#0D0F15] px-3.5 py-3 transition-colors sm:min-h-[100px] sm:gap-3 sm:px-[17px] sm:py-[14px]",
-              activeField === "receive" ? "border-[#FC4E04]" : "border-white/8",
+              "relative flex min-h-[96px] items-center justify-between gap-2.5 rounded-[12px] border bg-[#0A0C12] px-4 py-3.5 transition-colors sm:min-h-[100px] sm:gap-3 sm:rounded-[10px] sm:bg-[#0D0F15] sm:px-[17px] sm:py-[14px]",
+              activeField === "receive" ? "border-[#FC4E04]" : "border-white/10 sm:border-white/8",
             )}
           >
             <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -395,7 +398,7 @@ export function HeroRateCalculator({
                 {t("calc.receiverGets")}
               </label>
               <div className="flex min-w-0 items-baseline gap-1 sm:gap-[6px]">
-                <span className="qc-numeric shrink-0 text-[16px] leading-[24px] font-extrabold text-[#A3A3A3] sm:text-[22px] sm:leading-[28px]">
+                <span className="qc-numeric shrink-0 text-[20px] leading-[28px] font-extrabold text-[#A3A3A3] sm:text-[22px] sm:leading-[28px]">
                   {toConfig.symbol}
                 </span>
                 <input
@@ -417,7 +420,7 @@ export function HeroRateCalculator({
                     );
                   }}
                   onChange={(e) => recalculateFromReceive(e.target.value)}
-                  className="qc-numeric w-full min-w-0 bg-transparent text-[22px] leading-[30px] font-extrabold tracking-[-0.5px] text-white outline-none placeholder:text-white/30 focus-visible:shadow-none sm:text-[34px] sm:leading-[42px] sm:tracking-[-0.7px]"
+                  className="qc-numeric w-full min-w-0 bg-transparent text-[28px] leading-[34px] font-extrabold tracking-[-0.6px] text-white outline-none placeholder:text-white/30 focus-visible:shadow-none sm:text-[34px] sm:leading-[42px] sm:tracking-[-0.7px]"
                   placeholder="0.00"
                 />
               </div>

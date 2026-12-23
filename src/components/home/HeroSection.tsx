@@ -436,8 +436,8 @@ export function HeroSection() {
               {t("home.hero.subheadline")}
             </p>
 
-            {/* Primary Hero CTA */}
-            <div className="mt-7">
+            {/* Primary Hero CTA (Full-width pill on mobile per Figma 92:3571) */}
+            <div className="mt-7 w-full sm:w-auto">
               <DownloadAppButton
                 label={t("home.hero.downloadCta")}
                 showArrow
@@ -445,21 +445,31 @@ export function HeroSection() {
                   playTap();
                   openDownloadModal();
                 }}
-                className="h-[50px] px-[22px] text-[16px] leading-[24px] font-normal"
+                className="h-[50px] w-full px-[22px] text-[16px] leading-[24px] font-normal sm:w-auto"
               />
             </div>
           </motion.div>
 
-          {/* Rate Calculator Showcase — Outer Glass Bezel (53:1811) */}
+          {/* Rate Calculator Showcase — Flattened on Mobile (Figma 92:3571), Outer Glass Bezel on Tablet/Desktop (53:1811) */}
           <motion.div
             initial={
               prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 24 }
             }
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.62, delay: 0.1, ease: qcEase.decelerate }}
-            className="mx-auto mt-14 w-full rounded-[26px] border border-white/14 bg-white/[0.06] p-2.5 sm:p-[13px] lg:mt-[104px]"
+            className="mx-auto mt-12 w-full sm:mt-14 sm:rounded-[26px] sm:border sm:border-white/14 sm:bg-white/[0.06] sm:p-[13px] lg:mt-[104px]"
           >
-            <div className="relative overflow-hidden rounded-[20px] bg-[#0E1016]">
+            <div className="relative overflow-hidden rounded-[22px] border border-white/12 bg-[#12141C] sm:rounded-[20px] sm:border-0 sm:bg-[#0E1016]">
+              {/* Subtle Card Noise Surface (Figma 92:3571) */}
+              <div
+                aria-hidden="true"
+                style={{
+                  backgroundImage:
+                    "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E\")",
+                }}
+                className="pointer-events-none absolute inset-0 opacity-[0.045] mix-blend-overlay select-none"
+              />
+
               {/* Top Inner Glass Reflection */}
               <img
                 src="/images/hero/top-inner-reflection.svg"
@@ -468,7 +478,7 @@ export function HeroSection() {
                 className="pointer-events-none absolute -top-[42px] left-1/2 h-[86px] w-[666px] max-w-none -translate-x-1/2 mix-blend-screen select-none"
               />
 
-              {/* Subtle Vertical Obsidian Sheen Bars */}
+              {/* Subtle Vertical Obsidian Sheen Bars (Desktop only) */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 hidden lg:block"
@@ -487,9 +497,9 @@ export function HeroSection() {
               </div>
 
               {/* 2-Column Showcase Grid */}
-              <div className="relative z-10 grid grid-cols-1 items-center gap-8 p-5 sm:p-8 lg:grid-cols-[1fr_479px] lg:gap-10 lg:px-[56px] lg:py-[24px]">
+              <div className="relative z-10 grid grid-cols-1 items-center gap-8 px-[12px] pt-[16px] pb-[22px] sm:p-8 lg:grid-cols-[1fr_479px] lg:gap-10 lg:px-[56px] lg:py-[24px]">
                 {/* Left Column (Desktop) / Below Calculator (Mobile & Tablet): Editorial Copy + Interactive Crystal Currency Tiles */}
-                <div className="order-2 flex flex-col items-start lg:order-1">
+                <div className="order-2 flex flex-col items-start px-1.5 sm:px-0 lg:order-1">
                   <h2 className="text-[32px] leading-[1.16] tracking-[-0.7px] sm:text-[40px] lg:text-[44px] lg:leading-[52px] lg:tracking-[-0.9px]">
                     <span className="font-extrabold text-white">
                       {t("home.hero.calcTitleLine1")}{" "}
