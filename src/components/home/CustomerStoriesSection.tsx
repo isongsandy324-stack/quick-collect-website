@@ -49,6 +49,9 @@ interface CustomerStory {
   videoSrc?: string;
   /** Video aspect orientation: 9:16 portrait (with blurred side wings) or 16:9 widescreen landscape */
   orientation?: "portrait" | "landscape";
+  /** Optional dedicated 9:16 vertical MP4 & poster for mobile (< 768px) when primary video is 16:9 */
+  mobileVideoSrc?: string;
+  mobileHeroImage?: string;
 }
 
 const CUSTOMER_STORIES: CustomerStory[] = [
@@ -72,6 +75,8 @@ const CUSTOMER_STORIES: CustomerStory[] = [
     thumbImage: "/images/stories/story-taiwo-thumb.jpg",
     videoSrc: mediaUrl("/videos/stories/story-taiwo.mp4"),
     orientation: "landscape",
+    mobileVideoSrc: mediaUrl("/videos/stories/story-taiwo-mobile.mp4"),
+    mobileHeroImage: "/images/stories/story-taiwo-mobile-poster.jpg",
   },
   {
     id: "dayo",
@@ -448,6 +453,15 @@ export function CustomerStoriesSection() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const [railHovered, setRailHovered] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobileViewport(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Full-story native <dialog> lightbox state
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -463,7 +477,18 @@ export function CustomerStoriesSection() {
   const lightboxVideoRef = useRef<HTMLVideoElement | null>(null);
   const lightboxBlurVideoRef = useRef<HTMLVideoElement | null>(null);
 
-  const activeStory = CUSTOMER_STORIES[activeIndex];
+  const rawStory = CUSTOMER_STORIES[activeIndex];
+  const useMobilePortraitCut = Boolean(
+    isMobileViewport && rawStory.mobileVideoSrc,
+  );
+  const activeStory: CustomerStory = useMobilePortraitCut
+    ? {
+        ...rawStory,
+        videoSrc: rawStory.mobileVideoSrc,
+        heroImage: rawStory.mobileHeroImage ?? rawStory.heroImage,
+        orientation: "portrait",
+      }
+    : rawStory;
   const hasRealVideo = Boolean(activeStory.videoSrc);
   const isLandscapeVideo = activeStory.orientation === "landscape";
 
@@ -658,7 +683,7 @@ export function CustomerStoriesSection() {
           <AnimatePresence mode="wait" initial={false}>
             {hasRealVideo && activeStory.videoSrc ? (
               <StageVideoPlayer
-                key={`video-stage-${activeStory.id}`}
+                key={`video-stage-${activeStory.id}-${isLandscapeVideo ? "wide" : "tall"}`}
                 story={activeStory}
                 shouldLoadMedia={shouldLoadMedia}
                 shouldPlay={stageVideoShouldPlay}
