@@ -84,17 +84,29 @@ export function JournalIndexClient({
     });
   }, [posts, activeCategory, normalizedQuery]);
 
-  // Group posts by category for the LemFi-inspired editorial chapter cadence on "All"
+  // Group posts by category for the editorial chapter cadence on "All"
+  // Exclude the top Featured Dispatch & Editor's Pick from duplicating in overview chapters,
+  // and keep higher-volume corridors leading Chapter 01 ahead of niche routes.
   const chapters = useMemo(() => {
+    const deprioritizedLeads = new Set(["send-money-to-zambia-from-canada"]);
     return categories
-      .map((category) => ({
-        category,
-        items: posts.filter(
-          (p) => p.category.slug === category.slug && p.slug !== featuredPost?.slug,
-        ),
-      }))
+      .map((category) => {
+        const items = posts
+          .filter(
+            (p) =>
+              p.category.slug === category.slug &&
+              p.slug !== featuredPost?.slug &&
+              p.slug !== editorsPick?.slug,
+          )
+          .sort((a, b) => {
+            const aDep = deprioritizedLeads.has(a.slug) ? 1 : 0;
+            const bDep = deprioritizedLeads.has(b.slug) ? 1 : 0;
+            return aDep - bDep;
+          });
+        return { category, items };
+      })
       .filter((ch) => ch.items.length > 0);
-  }, [categories, posts, featuredPost]);
+  }, [categories, posts, featuredPost, editorsPick]);
 
   const firstChapters = chapters.slice(0, 1);
   const remainingChapters = chapters.slice(1);
