@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const DEFAULT_UPSTREAM_URL =
-  "https://api.quickcollects.com/api/landing-pages/exchange";
+  "https://api.quickcollects.co/api/landing-pages/exchange";
 const CACHE_TTL_MS = 45_000;
 const PROBE_AMOUNT = 10_000;
 const UPSTREAM_TIMEOUT_MS = 6_000;
@@ -178,8 +178,11 @@ async function fetchSinglePairQuote(
   }
 
   const promise = (async (): Promise<LiveQuotePayload> => {
-    const upstreamUrl =
+    const rawUpstreamUrl =
       process.env.QC_EXCHANGE_API_URL?.trim() || DEFAULT_UPSTREAM_URL;
+    const upstreamUrl = rawUpstreamUrl.endsWith("/api") || rawUpstreamUrl.endsWith("/api/")
+      ? `${rawUpstreamUrl.replace(/\/+$/, "")}/landing-pages/exchange`
+      : rawUpstreamUrl;
     const token = process.env.QC_EXCHANGE_API_TOKEN?.trim();
 
     if (!token) {
