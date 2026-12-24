@@ -251,10 +251,10 @@ export function FinalCtaFooter({
                 alt="Quick Collect mark"
                 width={32}
                 height={32}
-                className="size-[32px]"
+                className="size-[32px] shrink-0"
                 unoptimized
               />
-              <span className="font-[family-name:var(--font-wordmark)] text-[24px] leading-[28px] font-bold tracking-[-0.48px] text-white">
+              <span className="inline-block translate-y-[0.09em] font-[family-name:var(--font-wordmark)] text-[24px] leading-none font-bold tracking-[-0.48px] text-white">
                 Quick collect
               </span>
             </Link>

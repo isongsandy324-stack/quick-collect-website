@@ -274,7 +274,7 @@ export function Navbar() {
           <Link
             href="/"
             onClick={() => playTap()}
-            className="relative z-10 flex shrink-0 items-center gap-[5px] rounded-full px-1 py-1"
+            className="relative z-10 flex shrink-0 items-center gap-[7px] rounded-full px-1 py-1"
             aria-label="Quick Collect Home"
           >
             <Image
@@ -286,12 +286,12 @@ export function Navbar() {
               alt=""
               width={34}
               height={34}
-              className="size-[26px] md:size-[28px] lg:size-[34px]"
+              className="size-[26px] shrink-0 md:size-[28px] lg:size-[34px]"
               unoptimized
             />
             <span
               className={cn(
-                "font-wordmark whitespace-nowrap text-[20px] leading-[24px] font-bold tracking-[-1.5px] transition-colors duration-300 md:text-[20px] lg:text-[26px] lg:leading-[30px] lg:tracking-[-2px]",
+                "font-wordmark inline-block translate-y-[0.09em] whitespace-nowrap text-[20px] leading-none font-bold tracking-[-1.2px] transition-colors duration-300 md:text-[20px] lg:text-[26px] lg:tracking-[-1.6px]",
                 isLight ? "text-[#FC4E04]" : "text-white",
               )}
             >
@@ -702,17 +702,17 @@ export function Navbar() {
                   playTap();
                   setMobileMenuOpen(false);
                 }}
-                className="flex items-center gap-[5px]"
+                className="flex items-center gap-[7px]"
               >
                 <Image
                   src="/brand/qc-mark-orange.svg"
                   alt=""
                   width={34}
                   height={34}
-                  className="size-[32px]"
+                  className="size-[32px] shrink-0"
                   unoptimized
                 />
-                <span className="font-wordmark text-[24px] leading-[28px] font-bold tracking-[-1.6px] text-white">
+                <span className="font-wordmark inline-block translate-y-[0.09em] text-[24px] leading-none font-bold tracking-[-1.3px] text-white">
                   Quick collect
                 </span>
               </Link>
