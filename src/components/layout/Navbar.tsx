@@ -295,7 +295,7 @@ export function Navbar() {
                 isLight ? "text-[#FC4E04]" : "text-white",
               )}
             >
-              quick collect
+              Quick collect
             </span>
           </Link>
 
@@ -713,7 +713,7 @@ export function Navbar() {
                   unoptimized
                 />
                 <span className="font-wordmark text-[24px] leading-[28px] font-bold tracking-[-1.6px] text-white">
-                  quick collect
+                  Quick collect
                 </span>
               </Link>
 

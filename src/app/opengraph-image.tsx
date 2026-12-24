@@ -59,7 +59,7 @@ export default function OpenGraphImage() {
                 letterSpacing: "-0.03em",
               }}
             >
-              quick collect
+              Quick collect
             </div>
           </div>
 

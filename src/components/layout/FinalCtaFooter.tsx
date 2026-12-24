@@ -255,7 +255,7 @@ export function FinalCtaFooter({
                 unoptimized
               />
               <span className="font-[family-name:var(--font-wordmark)] text-[24px] leading-[28px] font-bold tracking-[-0.48px] text-white">
-                quick collect
+                Quick collect
               </span>
             </Link>
 
@@ -644,7 +644,7 @@ export function FinalCtaFooter({
           }}
           className="translate-y-[18%] bg-clip-text font-[family-name:var(--font-wordmark)] text-[clamp(62px,14.8vw,212px)] leading-none font-bold tracking-[-0.04em] whitespace-nowrap text-transparent"
         >
-          quick collect
+          Quick collect
         </p>
       </div>
     </ChapterSection>

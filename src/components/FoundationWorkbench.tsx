@@ -68,7 +68,7 @@ export function FoundationWorkbench() {
               Q
             </span>
             <span className="font-wordmark text-[20px] font-bold tracking-[-0.03em] text-white">
-              quick collect
+              Quick collect
             </span>
           </div>
 
