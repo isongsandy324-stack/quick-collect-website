@@ -135,6 +135,30 @@ export const CURRENCY_LIST: CurrencyConfig[] = [
 // No separate promo rate from API yet — Standard and Promo use the exact same rate
 const PROMO_BOOST_MULTIPLIER = 1;
 
+/**
+ * Default starting send amount per sending currency across all Quick Collect
+ * FX calculators: 10 for CAD/USD/EUR/GBP and 2,000 for NGN.
+ */
+export function getDefaultSendAmount(currency: CurrencyCode): number {
+  switch (currency) {
+    case "NGN":
+      return 2000;
+    case "TZS":
+      return 20000;
+    case "KES":
+      return 1000;
+    case "GHS":
+    case "ZAR":
+      return 100;
+    case "CAD":
+    case "USD":
+    case "EUR":
+    case "GBP":
+    default:
+      return 10;
+  }
+}
+
 export function getExchangeRate(
   from: CurrencyCode,
   to: CurrencyCode,

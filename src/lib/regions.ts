@@ -70,7 +70,7 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     currencySymbol: "€",
     flagSrc: "/flags/eu.svg",
     defaultReceiveCurrency: "NGN",
-    defaultSendAmount: 150,
+    defaultSendAmount: 10,
     featuredCorridors: [
       { from: "EUR", to: "NGN" },
       { from: "EUR", to: "GHS" },
@@ -96,7 +96,7 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     currencySymbol: "$",
     flagSrc: "/flags/us.svg",
     defaultReceiveCurrency: "NGN",
-    defaultSendAmount: 200,
+    defaultSendAmount: 10,
     featuredCorridors: [
       { from: "USD", to: "NGN" },
       { from: "USD", to: "GHS" },
@@ -122,7 +122,7 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     currencySymbol: "$",
     flagSrc: "/flags/ca.svg",
     defaultReceiveCurrency: "NGN",
-    defaultSendAmount: 250,
+    defaultSendAmount: 10,
     featuredCorridors: [
       { from: "CAD", to: "NGN" },
       { from: "CAD", to: "GHS" },
@@ -148,7 +148,7 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     currencySymbol: "£",
     flagSrc: "/flags/gb.svg",
     defaultReceiveCurrency: "NGN",
-    defaultSendAmount: 150,
+    defaultSendAmount: 10,
     featuredCorridors: [
       { from: "GBP", to: "NGN" },
       { from: "GBP", to: "GHS" },
@@ -174,7 +174,7 @@ export const REGIONS: Record<RegionCode, RegionConfig> = {
     currencySymbol: "₦",
     flagSrc: "/flags/ng.svg",
     defaultReceiveCurrency: "CAD",
-    defaultSendAmount: 100000,
+    defaultSendAmount: 2000,
     featuredCorridors: [
       { from: "NGN", to: "CAD" },
       { from: "NGN", to: "GBP" },

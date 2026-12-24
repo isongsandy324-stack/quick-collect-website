@@ -23,6 +23,7 @@ import {
   CURRENCY_LIST,
   formatMoneyInput,
   formatRate,
+  getDefaultSendAmount,
   parseNumericInput,
   sanitizeNumericString,
   type RateMode,
@@ -65,16 +66,24 @@ export function LightRateCalculatorCard({
   const [toCurrency, setToCurrency] = useState<CurrencyCode>(
     region.defaultReceiveCurrency,
   );
-  const [sendInput, setSendInput] = useState<string>("1,000.00");
+  const [sendInput, setSendInput] = useState<string>(() =>
+    formatMoneyInput(getDefaultSendAmount(region.currency)),
+  );
   const [receiveInput, setReceiveInput] = useState<string>(() =>
     formatMoneyInput(
-      convert(1000, region.currency, region.defaultReceiveCurrency, "promo"),
+      convert(
+        getDefaultSendAmount(region.currency),
+        region.currency,
+        region.defaultReceiveCurrency,
+        "promo",
+      ),
     ),
   );
   const [activeField, setActiveField] = useState<"send" | "receive" | null>(
     null,
   );
   const [swapCount, setSwapCount] = useState(0);
+  const hasCustomAmountRef = useRef(false);
 
   // KineticWheelModal state
   const [pickerTarget, setPickerTarget] = useState<"send" | "receive" | null>(
@@ -92,8 +101,9 @@ export function LightRateCalculatorCard({
 
     const nextFrom = region.currency;
     const nextTo = region.defaultReceiveCurrency;
-    const nextAmount = region.code === "NG" ? region.defaultSendAmount : 1000;
+    const nextAmount = getDefaultSendAmount(nextFrom);
 
+    hasCustomAmountRef.current = false;
     setFromCurrency(nextFrom);
     setToCurrency(nextTo);
     setSendInput(formatMoneyInput(nextAmount));
@@ -112,9 +122,14 @@ export function LightRateCalculatorCard({
           ? "CAD"
           : "NGN"
         : toCurrency;
+    const numericSend = hasCustomAmountRef.current
+      ? parseNumericInput(sendInput) || getDefaultSendAmount(nextFrom)
+      : getDefaultSendAmount(nextFrom);
     setFromCurrency(nextFrom);
     setToCurrency(nextTo);
-    const numericSend = parseNumericInput(sendInput) || 1000;
+    if (!hasCustomAmountRef.current) {
+      setSendInput(formatMoneyInput(numericSend));
+    }
     setReceiveInput(
       formatMoneyInput(convert(numericSend, nextFrom, nextTo, mode)),
     );
@@ -154,6 +169,7 @@ export function LightRateCalculatorCard({
       nextMode = mode,
     ) => {
       const sanitized = sanitizeNumericString(nextSendRaw);
+      hasCustomAmountRef.current = true;
       setSendInput(sanitized);
       const numeric = parseNumericInput(sanitized);
       setReceiveInput(
@@ -171,6 +187,7 @@ export function LightRateCalculatorCard({
       nextMode = mode,
     ) => {
       const sanitized = sanitizeNumericString(nextReceiveRaw);
+      hasCustomAmountRef.current = true;
       setReceiveInput(sanitized);
       const numeric = parseNumericInput(sanitized);
       const rate = getRate(nextFrom, nextTo, nextMode);
@@ -196,9 +213,14 @@ export function LightRateCalculatorCard({
     setSwapCount((c) => c + 1);
     const nextFrom = toCurrency;
     const nextTo = fromCurrency;
+    const numericSend = hasCustomAmountRef.current
+      ? parseNumericInput(sendInput)
+      : getDefaultSendAmount(nextFrom);
     setFromCurrency(nextFrom);
     setToCurrency(nextTo);
-    const numericSend = parseNumericInput(sendInput);
+    if (!hasCustomAmountRef.current) {
+      setSendInput(formatMoneyInput(numericSend));
+    }
     setReceiveInput(
       formatMoneyInput(convert(numericSend, nextFrom, nextTo, mode)),
     );
@@ -212,21 +234,32 @@ export function LightRateCalculatorCard({
 
   const handleApplyCurrency = () => {
     if (!pickerTarget) return;
-    const numericSend = parseNumericInput(sendInput);
 
     if (pickerTarget === "send") {
       const nextFrom = draftCurrency;
       const nextTo = nextFrom === toCurrency ? fromCurrency : toCurrency;
+      const numericSend = hasCustomAmountRef.current
+        ? parseNumericInput(sendInput)
+        : getDefaultSendAmount(nextFrom);
       setFromCurrency(nextFrom);
       setToCurrency(nextTo);
+      if (!hasCustomAmountRef.current) {
+        setSendInput(formatMoneyInput(numericSend));
+      }
       setReceiveInput(
         formatMoneyInput(convert(numericSend, nextFrom, nextTo, mode)),
       );
     } else {
       const nextTo = draftCurrency;
       const nextFrom = nextTo === fromCurrency ? toCurrency : fromCurrency;
+      const numericSend = hasCustomAmountRef.current
+        ? parseNumericInput(sendInput)
+        : getDefaultSendAmount(nextFrom);
       setFromCurrency(nextFrom);
       setToCurrency(nextTo);
+      if (!hasCustomAmountRef.current) {
+        setSendInput(formatMoneyInput(numericSend));
+      }
       setReceiveInput(
         formatMoneyInput(convert(numericSend, nextFrom, nextTo, mode)),
       );

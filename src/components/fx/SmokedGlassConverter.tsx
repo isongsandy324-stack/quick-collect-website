@@ -17,6 +17,7 @@ import {
   CURRENCY_LIST,
   formatMoneyInput,
   formatRate,
+  getDefaultSendAmount,
   parseNumericInput,
   sanitizeNumericString,
   type RateMode,
@@ -49,11 +50,13 @@ export function SmokedGlassConverter({ className }: SmokedGlassConverterProps) {
   const [toCurrency, setToCurrency] = useState<CurrencyCode>(
     region.defaultReceiveCurrency,
   );
-  const [sendInput, setSendInput] = useState<string>("1.00");
+  const [sendInput, setSendInput] = useState<string>(() =>
+    formatMoneyInput(getDefaultSendAmount(region.currency)),
+  );
   const [receiveInput, setReceiveInput] = useState<string>(() =>
     formatMoneyInput(
       convert(
-        1,
+        getDefaultSendAmount(region.currency),
         region.currency,
         region.defaultReceiveCurrency,
         "standard",
@@ -64,6 +67,7 @@ export function SmokedGlassConverter({ className }: SmokedGlassConverterProps) {
     null,
   );
   const [swapCount, setSwapCount] = useState(0);
+  const hasCustomAmountRef = useRef(false);
   const [pickerTarget, setPickerTarget] = useState<"send" | "receive" | null>(
     null,
   );
@@ -79,11 +83,13 @@ export function SmokedGlassConverter({ className }: SmokedGlassConverterProps) {
 
     const nextFrom = region.currency;
     const nextTo = region.defaultReceiveCurrency;
+    const nextAmount = getDefaultSendAmount(nextFrom);
+    hasCustomAmountRef.current = false;
     setFromCurrency(nextFrom);
     setToCurrency(nextTo);
-    setSendInput("1.00");
+    setSendInput(formatMoneyInput(nextAmount));
     setReceiveInput(
-      formatMoneyInput(convert(1, nextFrom, nextTo, mode)),
+      formatMoneyInput(convert(nextAmount, nextFrom, nextTo, mode)),
     );
   }, [region, mode, convert]);
 
@@ -120,6 +126,7 @@ export function SmokedGlassConverter({ className }: SmokedGlassConverterProps) {
       nextMode = mode,
     ) => {
       const sanitized = sanitizeNumericString(nextSendRaw);
+      hasCustomAmountRef.current = true;
       setSendInput(sanitized);
       const numeric = parseNumericInput(sanitized);
       setReceiveInput(
@@ -137,6 +144,7 @@ export function SmokedGlassConverter({ className }: SmokedGlassConverterProps) {
       nextMode = mode,
     ) => {
       const sanitized = sanitizeNumericString(nextReceiveRaw);
+      hasCustomAmountRef.current = true;
       setReceiveInput(sanitized);
       const numeric = parseNumericInput(sanitized);
       const rate = getRate(nextFrom, nextTo, nextMode);
@@ -162,9 +170,14 @@ export function SmokedGlassConverter({ className }: SmokedGlassConverterProps) {
     setSwapCount((c) => c + 1);
     const nextFrom = toCurrency;
     const nextTo = fromCurrency;
+    const numericSend = hasCustomAmountRef.current
+      ? parseNumericInput(sendInput)
+      : getDefaultSendAmount(nextFrom);
     setFromCurrency(nextFrom);
     setToCurrency(nextTo);
-    const numericSend = parseNumericInput(sendInput);
+    if (!hasCustomAmountRef.current) {
+      setSendInput(formatMoneyInput(numericSend));
+    }
     setReceiveInput(
       formatMoneyInput(convert(numericSend, nextFrom, nextTo, mode)),
     );
@@ -178,21 +191,32 @@ export function SmokedGlassConverter({ className }: SmokedGlassConverterProps) {
 
   const handleApplyCurrency = () => {
     if (!pickerTarget) return;
-    const numericSend = parseNumericInput(sendInput);
 
     if (pickerTarget === "send") {
       const nextFrom = draftCurrency;
       const nextTo = nextFrom === toCurrency ? fromCurrency : toCurrency;
+      const numericSend = hasCustomAmountRef.current
+        ? parseNumericInput(sendInput)
+        : getDefaultSendAmount(nextFrom);
       setFromCurrency(nextFrom);
       setToCurrency(nextTo);
+      if (!hasCustomAmountRef.current) {
+        setSendInput(formatMoneyInput(numericSend));
+      }
       setReceiveInput(
         formatMoneyInput(convert(numericSend, nextFrom, nextTo, mode)),
       );
     } else {
       const nextTo = draftCurrency;
       const nextFrom = nextTo === fromCurrency ? toCurrency : fromCurrency;
+      const numericSend = hasCustomAmountRef.current
+        ? parseNumericInput(sendInput)
+        : getDefaultSendAmount(nextFrom);
       setFromCurrency(nextFrom);
       setToCurrency(nextTo);
+      if (!hasCustomAmountRef.current) {
+        setSendInput(formatMoneyInput(numericSend));
+      }
       setReceiveInput(
         formatMoneyInput(convert(numericSend, nextFrom, nextTo, mode)),
       );

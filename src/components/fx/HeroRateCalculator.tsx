@@ -23,6 +23,7 @@ import {
   CURRENCY_LIST,
   formatMoneyInput,
   formatRate,
+  getDefaultSendAmount,
   parseNumericInput,
   sanitizeNumericString,
   type RateMode,
@@ -62,12 +63,12 @@ export function HeroRateCalculator({
     initialTo ?? region.defaultReceiveCurrency,
   );
   const [sendInput, setSendInput] = useState<string>(() =>
-    formatMoneyInput(variant === "modal" ? 1000 : region.defaultSendAmount),
+    formatMoneyInput(getDefaultSendAmount(initialFrom ?? region.currency)),
   );
   const [receiveInput, setReceiveInput] = useState<string>(() =>
     formatMoneyInput(
       convert(
-        variant === "modal" ? 1000 : region.defaultSendAmount,
+        getDefaultSendAmount(initialFrom ?? region.currency),
         initialFrom ?? region.currency,
         initialTo ?? region.defaultReceiveCurrency,
         "standard",
@@ -78,6 +79,7 @@ export function HeroRateCalculator({
     null,
   );
   const [swapCount, setSwapCount] = useState(0);
+  const hasCustomAmountRef = useRef(false);
 
   // KineticWheelModal currency picker state
   const [pickerTarget, setPickerTarget] = useState<"send" | "receive" | null>(
@@ -95,8 +97,9 @@ export function HeroRateCalculator({
 
     const nextFrom = region.currency;
     const nextTo = region.defaultReceiveCurrency;
-    const nextAmount = region.defaultSendAmount;
+    const nextAmount = getDefaultSendAmount(nextFrom);
 
+    hasCustomAmountRef.current = false;
     setFromCurrency(nextFrom);
     setToCurrency(nextTo);
     setSendInput(formatMoneyInput(nextAmount));
@@ -110,12 +113,13 @@ export function HeroRateCalculator({
     if (variant !== "modal") return;
     const nextFrom = initialFrom ?? region.currency;
     const nextTo = initialTo ?? region.defaultReceiveCurrency;
+    const nextAmount = getDefaultSendAmount(nextFrom);
+    hasCustomAmountRef.current = false;
     setFromCurrency(nextFrom);
     setToCurrency(nextTo);
-    const numericSend = parseNumericInput(sendInput) || 1000;
-    setSendInput(formatMoneyInput(numericSend));
+    setSendInput(formatMoneyInput(nextAmount));
     setReceiveInput(
-      formatMoneyInput(convert(numericSend, nextFrom, nextTo, mode)),
+      formatMoneyInput(convert(nextAmount, nextFrom, nextTo, mode)),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [variant, initialFrom, initialTo]);
@@ -154,6 +158,7 @@ export function HeroRateCalculator({
       nextMode = mode,
     ) => {
       const sanitized = sanitizeNumericString(nextSendRaw);
+      hasCustomAmountRef.current = true;
       setSendInput(sanitized);
       const numeric = parseNumericInput(sanitized);
       const converted = convert(numeric, nextFrom, nextTo, nextMode);
@@ -170,6 +175,7 @@ export function HeroRateCalculator({
       nextMode = mode,
     ) => {
       const sanitized = sanitizeNumericString(nextReceiveRaw);
+      hasCustomAmountRef.current = true;
       setReceiveInput(sanitized);
       const numeric = parseNumericInput(sanitized);
       const rate = getRate(nextFrom, nextTo, nextMode);
@@ -199,7 +205,12 @@ export function HeroRateCalculator({
     setFromCurrency(nextFrom);
     setToCurrency(nextTo);
 
-    const numericSend = parseNumericInput(sendInput);
+    const numericSend = hasCustomAmountRef.current
+      ? parseNumericInput(sendInput)
+      : getDefaultSendAmount(nextFrom);
+    if (!hasCustomAmountRef.current) {
+      setSendInput(formatMoneyInput(numericSend));
+    }
     setReceiveInput(
       formatMoneyInput(
         convert(numericSend, nextFrom, nextTo, mode),
@@ -215,14 +226,19 @@ export function HeroRateCalculator({
 
   const handleApplyCurrency = () => {
     if (!pickerTarget) return;
-    const numericSend = parseNumericInput(sendInput);
 
     if (pickerTarget === "send") {
       const nextFrom = draftCurrency;
       const nextTo =
         nextFrom === toCurrency ? fromCurrency : toCurrency;
+      const numericSend = hasCustomAmountRef.current
+        ? parseNumericInput(sendInput)
+        : getDefaultSendAmount(nextFrom);
       setFromCurrency(nextFrom);
       setToCurrency(nextTo);
+      if (!hasCustomAmountRef.current) {
+        setSendInput(formatMoneyInput(numericSend));
+      }
       setReceiveInput(
         formatMoneyInput(
           convert(numericSend, nextFrom, nextTo, mode),
@@ -232,8 +248,14 @@ export function HeroRateCalculator({
       const nextTo = draftCurrency;
       const nextFrom =
         nextTo === fromCurrency ? toCurrency : fromCurrency;
+      const numericSend = hasCustomAmountRef.current
+        ? parseNumericInput(sendInput)
+        : getDefaultSendAmount(nextFrom);
       setFromCurrency(nextFrom);
       setToCurrency(nextTo);
+      if (!hasCustomAmountRef.current) {
+        setSendInput(formatMoneyInput(numericSend));
+      }
       setReceiveInput(
         formatMoneyInput(
           convert(numericSend, nextFrom, nextTo, mode),
